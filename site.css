@@ -177,3 +177,23 @@ nav a[aria-current="page"]{color:#96631b;text-decoration:underline;text-underlin
 @media(max-width:800px){.r-body{grid-template-columns:1fr}.r-more ul{columns:1}}
 @media print{.oxo-banner,.top-sticky,footer,#snow,.r-actions,.r-rate,.r-more,.crumbs,#fall-popup{display:none!important}.r-hero{box-shadow:none}.r-body{grid-template-columns:1fr}body{background:#fff}}
 .r-hero-fallback img{border-radius:50%}
+/* ===== New Year overlay ===== */
+html.ny-open,html.ny-open body{overflow:hidden}
+#ny-overlay{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse at 50% 100%,#2a2f8f 0%,#12154f 45%,#080a2c 100%);animation:ny-in .6s ease both;overflow:auto}
+#ny-overlay.ny-out{animation:ny-outk .45s ease both;pointer-events:none}
+@keyframes ny-in{from{opacity:0}to{opacity:1}}@keyframes ny-outk{to{opacity:0;transform:scale(1.03)}}
+#ny-canvas{position:fixed;inset:0;pointer-events:none}
+.ny-close{position:fixed;top:14px;right:14px;z-index:3;font:700 .95rem 'DM Sans',Arial,sans-serif;color:#fff;background:#ffffff26;border:1px solid #ffffff88;border-radius:99px;padding:10px 18px;cursor:pointer;backdrop-filter:blur(6px)}
+.ny-close:hover{background:#ffffff44}.ny-close:focus-visible,.ny-enter:focus-visible{outline:3px solid #ffd36b;outline-offset:3px}
+.ny-card{position:relative;z-index:2;width:min(94vw,1000px);aspect-ratio:16/9;min-height:440px;background:#fff url(ny-card-bg.webp) center/cover no-repeat;border-radius:22px;box-shadow:0 30px 80px #000a,0 0 0 4px #ffd36b66;display:grid;place-items:center;opacity:0;transform:scale(.8) translateY(30px);visibility:hidden;transition:opacity .7s ease,transform .8s cubic-bezier(.2,1.3,.4,1),visibility 0s .8s}
+.ny-card.show{opacity:1;transform:none;visibility:visible;transition-delay:0s}
+.ny-inner{text-align:center;max-width:min(52%,500px);color:#14125c}
+.ny-hat{display:block;width:clamp(120px,15vw,165px);height:auto;margin:0 auto 6px}
+.ny-inner h2{font:700 clamp(2rem,4.6vw,3.2rem) Fraunces,Georgia,serif;color:#14125c;margin:0 0 10px}
+.ny-inner p{font-size:clamp(.95rem,1.7vw,1.15rem);line-height:1.5;margin:0 0 10px;color:#14125c}
+.ny-inner p.ny-love{font:italic 600 clamp(.95rem,1.5vw,1.1rem) Fraunces,Georgia,serif;color:#7a1a2a;margin:12px 0 0}
+.ny-sign{display:block;width:clamp(110px,14vw,150px);height:auto;margin:0 auto 12px}
+.ny-enter{font:700 1rem 'DM Sans',Arial,sans-serif;background:#14125c;color:#fff;border:0;border-radius:99px;padding:12px 26px;cursor:pointer;box-shadow:0 8px 18px #14125c40}.ny-enter:hover{background:#262390}
+#ny-overlay.ny-calm{animation:none}#ny-overlay.ny-calm .ny-card{transition:none}
+@media(max-width:700px){.ny-card{aspect-ratio:auto;min-height:min(560px,86vh);padding:30px 18px}.ny-inner{max-width:100%}.ny-close{top:10px;right:10px}}
+@media(prefers-reduced-motion:reduce){#ny-overlay,#ny-overlay.ny-out{animation:none}.ny-card{transition:none}}
